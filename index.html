@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profil — Sutan Landung Ayunan</title>
+  <style>
+    body{margin:0;font-family:Inter,system-ui;background:#0b1220;color:#e6f0f6;display:flex;align-items:center;justify-content:center;height:100vh}
+    .card{background:#111a2b;border-radius:14px;padding:24px;box-shadow:0 6px 20px rgba(0,0,0,0.5);text-align:center;width:340px}
+    .avatar{width:90px;height:90px;border-radius:50%;background:#24344d;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 12px}
+    h1{margin:8px 0 2px;font-size:20px}
+    p{margin:0;color:#9da6b3;font-size:13px}
+    .weather{margin-top:20px;background:#18243a;border-radius:10px;padding:10px;font-size:14px}
+    .temp{font-size:28px;font-weight:600;margin-top:6px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="avatar">SL</div>
+    <h1>Sutan Landung Ayunan</h1>
+    <p>Pelajar • SMK TI Bazma</p>
+
+    <div class="weather">
+      <div id="city">Jakarta</div>
+      <div id="temp" class="temp">--°C</div>
+      <div id="desc">Memuat cuaca...</div>
+    </div>
+  </div>
+
+  <script>
+    async function getWeather(){
+      try{
+        const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-6.2&longitude=106.8&current_weather=true');
+        const data = await res.json();
+        const w = data.current_weather;
+        document.getElementById('temp').textContent = w.temperature + '°C';
+        document.getElementById('desc').textContent = 'Angin: ' + w.windspeed + ' km/jam';
+      }catch(e){
+        document.getElementById('desc').textContent = 'Gagal memuat cuaca';
+      }
+    }
+    getWeather();
+  </script>
+</body>
+</html>
